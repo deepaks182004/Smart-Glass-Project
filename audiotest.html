@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32 Audio File Player</title>
+</head>
+<body>
+  <h2>ESP32 Audio File Player</h2>
+  <button onclick="loadAudio()">Load Latest Audio</button>
+  <p id="status"></p>
+  <audio id="audioPlayer" controls style="width: 100%; margin-top: 20px;">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Use HTTPS and your server's IP address
+    const server = window.location.origin;
+
+    async function loadAudio() {
+      document.getElementById('status').innerText = "Loading latest audio filename...";
+      // Get the latest audio filename from the server
+      const response = await fetch(server + "/latest-audio-filename");
+      const data = await response.json();
+      if (data.filename) {
+        const audioUrl = server + "/audio/" + data.filename;
+        document.getElementById('audioPlayer').src = audioUrl;
+        document.getElementById('status').innerText = "Loaded: " + data.filename;
+      } else {
+        document.getElementById('status').innerText = "No audio file found on server.";
+      }
+    }
+  </script>
+</body>
+</html>
